@@ -6,7 +6,7 @@
   <title>Anagha Praveen P — Internal Auditor &amp; Finance Profile</title>
   <meta name="description" content="Interactive professional profile of Anagha Praveen P, Internal Auditor and M.Com Finance postgraduate based in Kozhikode, Kerala." />
   <meta property="og:title" content="Anagha Praveen P — Internal Auditor &amp; Finance Profile" />
-  <meta property="og:description" content="Internal Auditor &amp; M.Com Finance postgraduate based in Kozhikode, Kerala. Explore audit experience, credentials, and evidence-linked skills." />
+  <meta property="og:description" content="Internal Auditor &amp; M.Com Finance postgraduate based in Kozhikode, Kerala. Explore work experience, education, credentials, and skills." />
   <meta property="og:type" content="profile" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231b4332'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='system-ui,sans-serif' font-size='26' font-weight='700' fill='%23ffffff'%3EAP%3C/text%3E%3C/svg%3E" />
   <script>
@@ -14,8 +14,7 @@
       try {
         var saved = localStorage.getItem('ap-theme');
         var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-        var theme = saved || (prefersDark ? 'dark' : 'light');
-        document.documentElement.setAttribute('data-theme', theme);
+        document.documentElement.setAttribute('data-theme', saved || (prefersDark ? 'dark' : 'light'));
       } catch (e) {
         document.documentElement.setAttribute('data-theme', 'light');
       }
@@ -33,7 +32,9 @@
       --primary: #1b4332;
       --primary-hover: #143326;
       --primary-fg: #ffffff;
-      --accent-2: #335c67;
+      --edu-accent: #2c5f6e;
+      --edu-tint: #e8f0f2;
+      --exp-tint: #e8f1ec;
       --success: #1f7a4c;
       --link: #1b4332;
       --shadow-sm: 0 1px 2px rgba(24, 28, 26, 0.04), 0 4px 14px rgba(24, 28, 26, 0.03);
@@ -51,7 +52,9 @@
       --primary: #52b788;
       --primary-hover: #67c99b;
       --primary-fg: #0c1912;
-      --accent-2: #76aab7;
+      --edu-accent: #74b0c0;
+      --edu-tint: #1b282c;
+      --exp-tint: #17271f;
       --success: #52b788;
       --link: #6cc99e;
       --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.25);
@@ -80,22 +83,17 @@
 
     .tabular-nums { font-variant-numeric: tabular-nums; }
     .hidden { display: none !important; }
-    .sr-only {
-      position: absolute; width: 1px; height: 1px;
-      padding: 0; margin: -1px; overflow: hidden;
-      clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
-    }
 
     .shell {
       max-width: 1020px;
       margin: 0 auto;
       padding: 24px 16px 40px;
     }
-
     @media (min-width: 640px) {
       .shell { padding: 36px 24px 52px; }
     }
 
+    /* Top Bar */
     .topbar {
       display: flex;
       align-items: center;
@@ -125,7 +123,6 @@
       font-weight: 700;
       letter-spacing: 0.02em;
     }
-
     .theme-btn {
       display: inline-flex;
       align-items: center;
@@ -142,7 +139,7 @@
     }
     .theme-btn:hover { border-color: var(--border-strong); background: var(--content); }
 
-    /* Cards */
+    /* Cards & Stacks */
     .card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -154,7 +151,6 @@
       .card { padding: 28px; }
     }
 
-    /* Stack utilities */
     .stack-24 > * + * { margin-top: 24px; }
     .stack-20 > * + * { margin-top: 20px; }
     .stack-16 > * + * { margin-top: 16px; }
@@ -162,7 +158,7 @@
     .stack-8 > * + * { margin-top: 8px; }
     .stack-4 > * + * { margin-top: 4px; }
 
-    /* Header masthead */
+    /* Header Masthead */
     .masthead {
       display: flex;
       flex-direction: column;
@@ -242,14 +238,12 @@
     @media (min-width: 640px) {
       .name { font-size: 32px; }
     }
-
     .role-line {
       font-size: 15px;
       font-weight: 500;
       color: var(--muted);
       margin-top: 4px;
     }
-
     .meta-row {
       display: flex;
       flex-wrap: wrap;
@@ -267,12 +261,7 @@
     .icon-sm { width: 14px; height: 14px; flex-shrink: 0; }
 
     /* Buttons */
-    .btn-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      flex-shrink: 0;
-    }
+    .btn-group { display: flex; flex-wrap: wrap; gap: 8px; flex-shrink: 0; }
     .btn {
       display: inline-flex;
       align-items: center;
@@ -285,7 +274,7 @@
       background: var(--card);
       color: var(--fg);
       cursor: pointer;
-      transition: background-color 150ms ease, border-color 150ms ease, transform 120ms ease, opacity 150ms ease;
+      transition: background-color 150ms ease, border-color 150ms ease, transform 120ms ease;
       text-decoration: none;
     }
     .btn:hover { background: var(--content); border-color: var(--border-strong); text-decoration: none; }
@@ -300,11 +289,22 @@
       border-color: var(--primary-hover);
       color: var(--primary-fg);
     }
-    .btn-soft {
-      background: var(--content);
-      border-color: var(--border);
-      color: var(--fg);
+    .btn-soft { background: var(--content); border-color: var(--border); color: var(--fg); }
+
+    .text-link-btn {
+      background: none;
+      border: 0;
+      padding: 0;
+      color: var(--link);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
     }
+    .text-link-btn:hover { text-decoration: underline; }
+    .text-link-btn.edu { color: var(--edu-accent); }
 
     .contact-bar {
       margin-top: 18px;
@@ -350,22 +350,13 @@
       color: var(--fg);
       line-height: 1.25;
     }
-    .stat-label {
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-    .stat-sub {
-      font-size: 12px;
-      color: var(--muted);
-      opacity: 0.85;
-    }
+    .stat-label { font-size: 12px; font-weight: 500; color: var(--muted); margin-top: 2px; }
+    .stat-sub { font-size: 12px; color: var(--muted); opacity: 0.85; }
 
     /* Tabs */
     .tabs {
       display: flex;
-      gap: 4px;
+      gap: 2px;
       border-bottom: 1px solid var(--border);
       overflow-x: auto;
       scrollbar-width: none;
@@ -375,7 +366,7 @@
 
     .tab-btn {
       white-space: nowrap;
-      padding: 11px 16px;
+      padding: 11px 15px;
       font-size: 13px;
       font-weight: 500;
       color: var(--muted);
@@ -390,6 +381,9 @@
       color: var(--fg);
       font-weight: 600;
       border-bottom-color: var(--primary);
+    }
+    .tab-btn[data-tab="education"][aria-selected="true"] {
+      border-bottom-color: var(--edu-accent);
     }
 
     .tab-panel {
@@ -407,17 +401,8 @@
       letter-spacing: -0.015em;
       color: var(--fg);
     }
-    .section-sub {
-      font-size: 12.5px;
-      color: var(--muted);
-      margin-top: 3px;
-    }
-    .body-copy {
-      font-size: 14px;
-      line-height: 1.7;
-      color: var(--fg);
-      opacity: 0.92;
-    }
+    .section-sub { font-size: 12.5px; color: var(--muted); margin-top: 3px; }
+    .body-copy { font-size: 14px; line-height: 1.7; color: var(--fg); opacity: 0.92; }
     .eyebrow {
       font-size: 11.5px;
       font-weight: 600;
@@ -426,7 +411,117 @@
       color: var(--muted);
     }
 
-    /* Chips */
+    /* Distinct section headers for Experience vs Education */
+    .pillar-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .pillar-title-group {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+    .pillar-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .pillar-icon.exp { background: var(--exp-tint); color: var(--primary); }
+    .pillar-icon.edu { background: var(--edu-tint); color: var(--edu-accent); }
+
+    /* Dedicated vertical tracks (completely separate!) */
+    .track {
+      position: relative;
+      padding-left: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .track::before {
+      content: "";
+      position: absolute;
+      left: 6px;
+      top: 10px;
+      bottom: 10px;
+      width: 2px;
+      border-radius: 999px;
+      background: var(--border);
+    }
+    .track-item {
+      position: relative;
+      padding: 15px 16px;
+      border-radius: 12px;
+      background: var(--content);
+      border: 1px solid var(--border);
+      text-align: left;
+      width: 100%;
+      transition: border-color 150ms ease, transform 150ms ease;
+    }
+    button.track-item { cursor: pointer; }
+    button.track-item:hover { border-color: var(--primary); transform: translateY(-1px); }
+    button.track-item.edu:hover { border-color: var(--edu-accent); }
+
+    .track-dot {
+      position: absolute;
+      left: -23px;
+      top: 20px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 2px solid var(--card);
+    }
+    .track-dot.exp { background: var(--primary); }
+    .track-dot.edu { background: var(--edu-accent); }
+
+    /* Separate track grid on Overview */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+    @media (min-width: 800px) {
+      .two-col { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    }
+    .three-col {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    @media (min-width: 720px) {
+      .three-col { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    /* Section Separator Bar */
+    .section-divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 4px 0;
+      color: var(--muted);
+      font-size: 11.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .section-divider::before,
+    .section-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* Chips & Badges */
     .chips { display: flex; flex-wrap: wrap; gap: 8px; }
     .chip {
       display: inline-flex;
@@ -463,69 +558,9 @@
       color: var(--muted);
       border: 1px solid var(--border);
     }
-    .badge.current {
-      color: var(--success);
-      border-color: var(--border);
-    }
-
-    /* Timeline */
-    .timeline-wrap { position: relative; }
-    .timeline-line {
-      display: none;
-    }
-    @media (min-width: 780px) {
-      .timeline-line {
-        display: block;
-        position: absolute;
-        top: 22px;
-        left: 28px;
-        right: 28px;
-        height: 1px;
-        background: var(--border);
-        z-index: 0;
-      }
-    }
-    .timeline-grid {
-      position: relative;
-      z-index: 1;
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
-    }
-    @media (min-width: 540px) {
-      .timeline-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-    @media (min-width: 780px) {
-      .timeline-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
-    }
-    .tl-node {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-      text-align: left;
-      padding: 13px;
-      border-radius: 12px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      cursor: pointer;
-      transition: transform 160ms ease, border-color 160ms ease, background-color 160ms ease;
-    }
-    @media (min-width: 780px) {
-      .tl-node { flex-direction: column; align-items: flex-start; gap: 9px; }
-    }
-    .tl-node:hover { transform: translateY(-2px); border-color: var(--border-strong); }
-    .tl-node.selected { background: var(--content); border-color: var(--primary); }
-    .tl-dot {
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-      flex-shrink: 0;
-      border: 2px solid var(--card);
-    }
-    .tl-dot.exp { background: var(--primary); }
-    .tl-dot.edu { background: var(--accent-2); }
-    .tl-year { font-size: 12px; font-weight: 600; color: var(--muted); display: block; }
-    .tl-label { font-size: 13px; font-weight: 600; color: var(--fg); display: block; }
+    .badge.exp { background: var(--exp-tint); color: var(--primary); border-color: transparent; }
+    .badge.edu { background: var(--edu-tint); color: var(--edu-accent); border-color: transparent; }
+    .badge.current { background: var(--exp-tint); color: var(--success); border-color: transparent; }
 
     .inset-box {
       padding: 16px 18px;
@@ -533,47 +568,6 @@
       background: var(--content);
       border: 1px solid var(--border);
     }
-
-    .legend {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      font-size: 12px;
-      color: var(--muted);
-    }
-    .legend-item { display: inline-flex; align-items: center; gap: 6px; }
-    .legend-dot { width: 8px; height: 8px; border-radius: 50%; }
-
-    /* Two-column layout */
-    .two-col {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 16px;
-    }
-    @media (min-width: 760px) {
-      .two-col { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
-    }
-
-    .three-col {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 14px;
-    }
-    @media (min-width: 720px) {
-      .three-col { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    }
-
-    .sector-card {
-      width: 100%;
-      text-align: left;
-      padding: 16px;
-      border-radius: 12px;
-      background: var(--content);
-      border: 1px solid var(--border);
-      cursor: pointer;
-      transition: border-color 150ms ease, transform 150ms ease;
-    }
-    .sector-card:hover { border-color: var(--primary); transform: translateY(-1px); }
 
     .row-between {
       display: flex;
@@ -598,10 +592,7 @@
       border: 1px solid var(--border);
       overflow: hidden;
     }
-    .progress-fill {
-      height: 100%;
-      border-radius: 999px;
-    }
+    .progress-fill { height: 100%; border-radius: 999px; }
 
     .bullet-list {
       margin: 0;
@@ -615,22 +606,15 @@
       opacity: 0.92;
     }
 
-    .edu-row {
+    .edu-card-row {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
     }
     @media (min-width: 640px) {
-      .edu-row { flex-direction: row; gap: 22px; align-items: flex-start; }
+      .edu-card-row { flex-direction: row; gap: 20px; align-items: flex-start; }
     }
-    .edu-row + .edu-row {
-      padding-top: 18px;
-      border-top: 1px solid var(--border);
-    }
-    .edu-period {
-      flex-shrink: 0;
-      min-width: 112px;
-    }
+    .edu-period-col { flex-shrink: 0; min-width: 122px; }
 
     /* Skills layout */
     .skills-layout {
@@ -723,15 +707,15 @@
         background: #fff !important;
         break-inside: avoid;
       }
-      .tab-panel { display: block !important; opacity: 1 !important; margin-top: 18px !important; }
+      .tab-panel { display: block !important; opacity: 1 !important; margin-top: 20px !important; }
       .print-title {
         display: block !important;
         font-size: 11px;
         font-weight: 700;
         text-transform: uppercase;
         letter-spacing: 0.08em;
-        color: #555;
-        border-bottom: 1px solid #ddd;
+        color: #444;
+        border-bottom: 1.5px solid #222;
         padding-bottom: 4px;
         margin-bottom: 10px;
       }
@@ -844,7 +828,7 @@
       <div class="stats-grid">
         <div>
           <div id="metric-experience" class="stat-value tabular-nums">—</div>
-          <div class="stat-label">Total Audit Experience</div>
+          <div class="stat-label">Work Experience</div>
           <div id="metric-exp-sub" class="stat-sub tabular-nums"></div>
         </div>
         <div>
@@ -854,7 +838,7 @@
         </div>
         <div>
           <div class="stat-value">M.Com Finance</div>
-          <div class="stat-label">Highest Degree</div>
+          <div class="stat-label">Highest Education</div>
           <div class="stat-sub tabular-nums">Calicut University, 2023</div>
         </div>
         <div>
@@ -865,12 +849,13 @@
       </div>
     </header>
 
-    <!-- Navigation Tabs -->
+    <!-- Navigation Tabs (Experience, Education, Credentials clearly separated) -->
     <nav class="tabs no-print" role="tablist" aria-label="Profile sections" style="margin-top:20px;">
       <button role="tab" aria-selected="true" aria-controls="panel-overview" id="tab-overview" data-tab="overview" class="tab-btn">Overview</button>
       <button role="tab" aria-selected="false" aria-controls="panel-experience" id="tab-experience" data-tab="experience" class="tab-btn">Experience</button>
-      <button role="tab" aria-selected="false" aria-controls="panel-education" id="tab-education" data-tab="education" class="tab-btn">Education &amp; Credentials</button>
-      <button role="tab" aria-selected="false" aria-controls="panel-skills" id="tab-skills" data-tab="skills" class="tab-btn">Skills Explorer</button>
+      <button role="tab" aria-selected="false" aria-controls="panel-education" id="tab-education" data-tab="education" class="tab-btn">Education</button>
+      <button role="tab" aria-selected="false" aria-controls="panel-credentials" id="tab-credentials" data-tab="credentials" class="tab-btn">Credentials</button>
+      <button role="tab" aria-selected="false" aria-controls="panel-skills" id="tab-skills" data-tab="skills" class="tab-btn">Skills</button>
       <button role="tab" aria-selected="false" aria-controls="panel-contact" id="tab-contact" data-tab="contact" class="tab-btn">Contact</button>
     </nav>
 
@@ -900,112 +885,144 @@
           </div>
         </div>
 
-        <div class="card stack-20">
-          <div class="row-between">
-            <div>
-              <h2 class="section-title">Career &amp; Academic Timeline</h2>
-              <p class="section-sub">Select any milestone to inspect its details</p>
-            </div>
-            <div class="legend no-print">
-              <span class="legend-item"><span class="legend-dot" style="background:var(--primary);"></span>Experience</span>
-              <span class="legend-item"><span class="legend-dot" style="background:var(--accent-2);"></span>Education</span>
-            </div>
-          </div>
-          <div class="timeline-wrap">
-            <div class="timeline-line" aria-hidden="true"></div>
-            <div id="timeline-nodes" class="timeline-grid"></div>
-          </div>
-          <div id="timeline-detail" class="inset-box stack-8"></div>
-        </div>
+        <!-- Separate Experience and Education Snapshot Cards (Never mixed in one timeline!) -->
+        <div class="two-col no-print">
 
-        <div class="two-col">
+          <!-- Work Experience Card -->
           <div class="card stack-16">
-            <h2 class="section-title">Entities &amp; Sectors Audited</h2>
-            <div class="stack-12">
-              <button type="button" data-jump-exp="apco" class="sector-card stack-8">
-                <div class="row-between">
-                  <strong style="font-size:14px;">Automotive Retail &amp; Dealerships</strong>
-                  <span style="font-size:12px; font-weight:600; color:var(--success);">Current</span>
+            <div class="pillar-header">
+              <div class="pillar-title-group">
+                <span class="pillar-icon exp" aria-hidden="true">
+                  <svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <rect x="3" y="7" width="18" height="13" rx="2" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18" />
+                  </svg>
+                </span>
+                <div>
+                  <h2 class="section-title">Work Experience</h2>
+                  <p class="section-sub tabular-nums">Jan 2024 – Present &middot; 2 Roles</p>
                 </div>
-                <div style="font-size:12.5px; color:var(--muted);">APCO Group Corporate Office &middot; Internal Audit</div>
-                <div class="chips" style="padding-top:2px;">
-                  <span class="chip static" style="background:var(--card); padding:3px 9px;">Apco Suzuki</span>
-                  <span class="chip static" style="background:var(--card); padding:3px 9px;">Apco Hyundai</span>
-                  <span class="chip static" style="background:var(--card); padding:3px 9px;">Apco Honda</span>
-                </div>
-              </button>
-
-              <button type="button" data-jump-exp="pmca" class="sector-card stack-8">
-                <div class="row-between">
-                  <strong style="font-size:14px;">Healthcare &amp; Hospital Operations</strong>
-                  <span class="tabular-nums" style="font-size:12px; color:var(--muted);">2024–2025</span>
-                </div>
-                <div style="font-size:12.5px; color:var(--muted);">Pavithran &amp; Murali Chartered Accountants &middot; Audit/Accounts Assistant</div>
-                <div class="chips" style="padding-top:2px;">
-                  <span class="chip static" style="background:var(--card); padding:3px 9px;">MVRCCRI (MVR Cancer Centre &amp; Research Institute)</span>
-                </div>
-              </button>
+              </div>
+              <button type="button" data-jump-tab="experience" class="text-link-btn">View all &rarr;</button>
             </div>
+            <div id="overview-exp-track" class="track"></div>
           </div>
 
+          <!-- Education Card -->
           <div class="card stack-16">
-            <div>
-              <h2 class="section-title">Duration Breakdown</h2>
-              <p class="section-sub">Month-level experience computed strictly from role dates.</p>
+            <div class="pillar-header">
+              <div class="pillar-title-group">
+                <span class="pillar-icon edu" aria-hidden="true">
+                  <svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="m2 9 10-5 10 5-10 5L2 9Z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5" />
+                  </svg>
+                </span>
+                <div>
+                  <h2 class="section-title">Education</h2>
+                  <p class="section-sub tabular-nums">2016 – 2023 &middot; 3 Qualifications</p>
+                </div>
+              </div>
+              <button type="button" data-jump-tab="education" class="text-link-btn edu">View all &rarr;</button>
             </div>
-            <div id="duration-chart" class="stack-16" style="padding-top:4px;"></div>
+            <div id="overview-edu-track" class="track"></div>
           </div>
+
         </div>
       </section>
 
-      <!-- EXPERIENCE -->
+      <!-- EXPERIENCE (Dedicated section) -->
       <section id="panel-experience" role="tabpanel" aria-labelledby="tab-experience" class="tab-panel hidden stack-20">
         <div class="print-title">Professional Experience</div>
-        <div class="row-between no-print">
-          <div class="chips" role="group" aria-label="Filter experience by sector">
-            <button type="button" data-exp-filter="all" class="exp-filter-btn chip">All Roles (2)</button>
-            <button type="button" data-exp-filter="automotive" class="exp-filter-btn chip">Automotive (1)</button>
-            <button type="button" data-exp-filter="healthcare" class="exp-filter-btn chip">Healthcare (1)</button>
+
+        <div class="card stack-16">
+          <div class="pillar-header" style="border-bottom:0; padding-bottom:0;">
+            <div class="pillar-title-group">
+              <span class="pillar-icon exp" aria-hidden="true">
+                <svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <rect x="3" y="7" width="18" height="13" rx="2" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18" />
+                </svg>
+              </span>
+              <div>
+                <h2 class="section-title">Professional Experience</h2>
+                <p id="exp-header-sub" class="section-sub tabular-nums">Audit &amp; Compliance Roles</p>
+              </div>
+            </div>
+            <div class="chips no-print" role="group" aria-label="Filter experience by sector">
+              <button type="button" data-exp-filter="all" class="exp-filter-btn chip">All (2)</button>
+              <button type="button" data-exp-filter="automotive" class="exp-filter-btn chip">Automotive (1)</button>
+              <button type="button" data-exp-filter="healthcare" class="exp-filter-btn chip">Healthcare (1)</button>
+            </div>
           </div>
-          <span style="font-size:12px; color:var(--muted);">Toggle focus tags inside each role card</span>
         </div>
+
         <div id="experience-list" class="stack-16"></div>
+
+        <!-- Experience-only breakdown -->
+        <div class="card stack-16">
+          <div>
+            <h3 class="section-title">Experience Duration Breakdown</h3>
+            <p class="section-sub">Month-level duration computed strictly from employment dates.</p>
+          </div>
+          <div id="duration-chart" class="stack-16"></div>
+        </div>
       </section>
 
-      <!-- EDUCATION & CREDENTIALS -->
+      <!-- EDUCATION (Dedicated section) -->
       <section id="panel-education" role="tabpanel" aria-labelledby="tab-education" class="tab-panel hidden stack-20">
-        <div class="print-title">Education &amp; Certifications</div>
+        <div class="print-title">Education</div>
+
+        <div class="card stack-16">
+          <div class="pillar-header" style="border-bottom:0; padding-bottom:0;">
+            <div class="pillar-title-group">
+              <span class="pillar-icon edu" aria-hidden="true">
+                <svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="m2 9 10-5 10 5-10 5L2 9Z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5" />
+                </svg>
+              </span>
+              <div>
+                <h2 class="section-title">Education</h2>
+                <p class="section-sub tabular-nums">7 Years in Commerce &amp; Finance (2016 – 2023)</p>
+              </div>
+            </div>
+            <span class="badge edu">Calicut University &amp; MCC HSS</span>
+          </div>
+        </div>
+
+        <div id="education-list" class="stack-16"></div>
+      </section>
+
+      <!-- CREDENTIALS (Dedicated section) -->
+      <section id="panel-credentials" role="tabpanel" aria-labelledby="tab-credentials" class="tab-panel hidden stack-20">
+        <div class="print-title">Certifications &amp; Leadership</div>
 
         <div class="card stack-20">
           <div class="row-between">
-            <h2 class="section-title">Academic Progression</h2>
-            <span class="tabular-nums" style="font-size:12.5px; color:var(--muted);">7 Years in Commerce &amp; Finance (2016–2023)</span>
-          </div>
-          <div id="education-list"></div>
-        </div>
-
-        <div class="card stack-16">
-          <div class="row-between">
-            <h2 class="section-title">Certifications &amp; Leadership</h2>
+            <div>
+              <h2 class="section-title">Certifications &amp; Leadership</h2>
+              <p class="section-sub">Technical accounting credential alongside leadership and civic programs.</p>
+            </div>
             <div class="chips no-print" role="group" aria-label="Filter certifications">
-              <button type="button" data-cert-filter="all" class="cert-filter-btn chip">All</button>
-              <button type="button" data-cert-filter="technical" class="cert-filter-btn chip">Technical</button>
-              <button type="button" data-cert-filter="service" class="cert-filter-btn chip">Leadership &amp; Service</button>
+              <button type="button" data-cert-filter="all" class="cert-filter-btn chip">All (3)</button>
+              <button type="button" data-cert-filter="technical" class="cert-filter-btn chip">Technical (1)</button>
+              <button type="button" data-cert-filter="service" class="cert-filter-btn chip">Leadership &amp; Service (2)</button>
             </div>
           </div>
           <div id="certifications-list" class="three-col"></div>
         </div>
       </section>
 
-      <!-- SKILLS EXPLORER -->
+      <!-- SKILLS -->
       <section id="panel-skills" role="tabpanel" aria-labelledby="tab-skills" class="tab-panel hidden stack-20">
-        <div class="print-title">Skills &amp; Evidence Map</div>
+        <div class="print-title">Skills &amp; Languages</div>
 
         <div class="card stack-20">
           <div class="row-between-top">
             <div>
               <h2 class="section-title">Evidence-Linked Skills Explorer</h2>
-              <p class="section-sub">Select any competency to see where it is demonstrated across roles, education, and credentials.</p>
+              <p class="section-sub">Select any competency to see where it is demonstrated across experience, education, and credentials.</p>
             </div>
             <div class="chips no-print" role="group" aria-label="Filter skills by category">
               <button type="button" data-skill-filter="all" class="skill-filter-btn chip">All</button>
@@ -1040,9 +1057,9 @@
         </div>
       </section>
 
-      <!-- CONTACT & PUBLIC DETAILS -->
+      <!-- CONTACT -->
       <section id="panel-contact" role="tabpanel" aria-labelledby="tab-contact" class="tab-panel hidden stack-20">
-        <div class="print-title">Contact &amp; Profile Details</div>
+        <div class="print-title">Contact &amp; Details</div>
 
         <div class="card stack-20">
           <div>
@@ -1105,8 +1122,7 @@
       const iconSun = document.getElementById('theme-icon-sun');
 
       function syncThemeUI() {
-        const current = document.documentElement.getAttribute('data-theme') || 'light';
-        const isDark = current === 'dark';
+        const isDark = (document.documentElement.getAttribute('data-theme') || 'light') === 'dark';
         themeLabel.textContent = isDark ? 'Light' : 'Dark';
         iconMoon.classList.toggle('hidden', isDark);
         iconSun.classList.toggle('hidden', !isDark);
@@ -1120,16 +1136,11 @@
         syncThemeUI();
       });
 
-      // ---------- Privacy-Safe Profile Data ----------
+      // ---------- Privacy-Safe Data ----------
       const PROFILE = {
         name: 'Anagha Praveen P',
-        role: 'Internal Auditor',
         email: 'anaghapclt@gmail.com',
         phone: '+91 9633761380',
-        city: 'Kozhikode',
-        region: 'Kerala',
-        country: 'India',
-        birthYear: '2001',
         summary: 'Dedicated and detail-oriented professional with experience in financial auditing and compliance. Proficient in analyzing financial statements, identifying discrepancies, and ensuring adherence to regulatory standards, supported by a strong academic background. Commerce postgraduate specializing in finance with solid academic knowledge in financial management, investment analysis, and markets. Proven ability to collaborate effectively within teams, manage multiple tasks efficiently, and communicate clearly with stakeholders—committed to maintaining the highest standards of integrity and professionalism across all accounting and auditing activities.'
       };
 
@@ -1140,6 +1151,7 @@
           org: 'APCO Group Corporate Office',
           location: 'Kozhikode, India',
           period: 'June 2025 – Present',
+          shortPeriod: 'Jun 2025 – Present',
           start: { y: 2025, m: 6 },
           end: null,
           sector: 'automotive',
@@ -1159,6 +1171,7 @@
           org: 'Pavithran & Murali Chartered Accountants',
           location: 'Kozhikode, India',
           period: 'January 2024 – February 2025',
+          shortPeriod: 'Jan 2024 – Feb 2025',
           start: { y: 2024, m: 1 },
           end: { y: 2025, m: 2 },
           sector: 'healthcare',
@@ -1175,6 +1188,7 @@
 
       const EDUCATION = [
         {
+          id: 'mcom',
           degree: 'M.Com Finance',
           institution: 'SNG College, Chelannur, Calicut',
           board: 'Calicut University',
@@ -1183,6 +1197,7 @@
           notes: 'Specialized in finance with academic foundation in financial management, investment analysis, and markets.'
         },
         {
+          id: 'bcom',
           degree: 'B.Com Finance',
           institution: 'SNG College, Chelannur, Calicut',
           board: 'Calicut University',
@@ -1191,6 +1206,7 @@
           notes: 'Core undergraduate grounding in accounting, finance, and commerce concepts.'
         },
         {
+          id: 'hse',
           degree: 'Higher Secondary Education — Commerce',
           institution: 'Malabar Christian College HSS, Calicut',
           board: 'Higher Secondary',
@@ -1221,51 +1237,18 @@
         }
       ];
 
-      const TIMELINE_ITEMS = [
-        {
-          id: 'tl-hse', year: '2016–2018', label: 'HSE Commerce', kind: 'education', targetTab: 'education',
-          title: 'Higher Secondary Education — Commerce',
-          sub: 'Malabar Christian College HSS, Calicut',
-          detail: 'Started formal commerce pathway building foundational bookkeeping and business knowledge.'
-        },
-        {
-          id: 'tl-bcom', year: '2018–2021', label: 'B.Com Finance', kind: 'education', targetTab: 'education',
-          title: 'B.Com Finance',
-          sub: 'SNG College, Chelannur · Calicut University',
-          detail: 'Completed undergraduate degree specializing in finance and core accounting concepts.'
-        },
-        {
-          id: 'tl-mcom', year: '2021–2023', label: 'M.Com Finance', kind: 'education', targetTab: 'education',
-          title: 'M.Com Finance',
-          sub: 'SNG College, Chelannur · Calicut University',
-          detail: 'Postgraduate focus in financial management, investment analysis, and financial markets.'
-        },
-        {
-          id: 'tl-pmca', year: '2024–2025', label: 'Audit Assistant', kind: 'experience', targetTab: 'experience', targetExp: 'pmca',
-          title: 'Audit / Accounts Assistant',
-          sub: 'Pavithran & Murali Chartered Accountants · Jan 2024 – Feb 2025',
-          detail: 'Internal audit of MVRCCRI hospital operations across departments, inventory verification, and accounting statement reconciliation.'
-        },
-        {
-          id: 'tl-apco', year: '2025–Now', label: 'Internal Auditor', kind: 'experience', targetTab: 'experience', targetExp: 'apco',
-          title: 'Internal Auditor',
-          sub: 'APCO Group Corporate Office · June 2025 – Present',
-          detail: 'Internal auditing of Apco Suzuki, Apco Hyundai, and Apco Honda — reviewing compliance, billing, stock, and internal control systems.'
-        }
-      ];
-
       const SKILLS = [
         {
           id: 'internal-audit', name: 'Internal Auditing', category: 'domain', categoryLabel: 'Audit & Finance',
           evidence: [
-            { source: 'APCO Group (2025–Present)', note: 'Internal audit across Apco Suzuki, Apco Hyundai, and Apco Honda.' },
-            { source: 'Pavithran & Murali CA (2024–2025)', note: 'Internal audit of hospital industry operations at MVRCCRI across multiple departments.' }
+            { source: 'Experience · APCO Group (2025–Present)', note: 'Internal audit across Apco Suzuki, Apco Hyundai, and Apco Honda.' },
+            { source: 'Experience · Pavithran & Murali CA (2024–2025)', note: 'Internal audit of hospital industry operations at MVRCCRI across multiple departments.' }
           ]
         },
         {
           id: 'tally', name: 'Tally', category: 'technical', categoryLabel: 'Tools',
           evidence: [
-            { source: 'Certification', note: 'Certificate in Computerised Accounting (Tally).' },
+            { source: 'Credentials · Certification', note: 'Certificate in Computerised Accounting (Tally).' },
             { source: 'Technical Skills', note: 'Hands-on familiarity with Tally accounting software.' }
           ]
         },
@@ -1284,42 +1267,42 @@
         {
           id: 'compliance', name: 'Compliance & Regulatory Standards', category: 'domain', categoryLabel: 'Audit & Finance',
           evidence: [
-            { source: 'APCO Group (2025–Present)', note: 'Reviewing financial records and operational processes to ensure compliance with company policies.' },
+            { source: 'Experience · APCO Group (2025–Present)', note: 'Reviewing financial records and operational processes to ensure compliance with company policies.' },
             { source: 'Core Practice', note: 'Focused on adherence to regulatory standards, integrity, and professionalism.' }
           ]
         },
         {
           id: 'inventory', name: 'Inventory & Stock Audit', category: 'domain', categoryLabel: 'Audit & Finance',
           evidence: [
-            { source: 'APCO Group (2025–Present)', note: 'Identifying discrepancies in stock, billing, and financial records.' },
-            { source: 'Pavithran & Murali CA (2024–2025)', note: 'Regular audits comparing expected stock levels vs. actual stock levels.' }
+            { source: 'Experience · APCO Group (2025–Present)', note: 'Identifying discrepancies in stock, billing, and financial records.' },
+            { source: 'Experience · Pavithran & Murali CA (2024–2025)', note: 'Regular audits comparing expected stock levels vs. actual stock levels.' }
           ]
         },
         {
           id: 'statements', name: 'Financial Statement Analysis', category: 'domain', categoryLabel: 'Audit & Finance',
           evidence: [
-            { source: 'Pavithran & Murali CA (2024–2025)', note: 'Reduced financial discrepancies by verifying accounting statements.' },
+            { source: 'Experience · Pavithran & Murali CA (2024–2025)', note: 'Reduced financial discrepancies by verifying accounting statements.' },
             { source: 'Core Practice', note: 'Analyzing financial statements to identify inconsistencies.' }
           ]
         },
         {
           id: 'controls', name: 'Internal Control Systems', category: 'domain', categoryLabel: 'Audit & Finance',
           evidence: [
-            { source: 'APCO Group (2025–Present)', note: 'Assisting in strengthening internal control systems across group units.' }
+            { source: 'Experience · APCO Group (2025–Present)', note: 'Assisting in strengthening internal control systems across group units.' }
           ]
         },
         {
           id: 'fin-mgmt', name: 'Financial Management & Markets', category: 'domain', categoryLabel: 'Audit & Finance',
           evidence: [
-            { source: 'M.Com Finance (2021–2023)', note: 'Academic specialization covering financial management, investment analysis, and markets.' },
-            { source: 'B.Com Finance (2018–2021)', note: 'Core grounding in accounting and finance concepts.' }
+            { source: 'Education · M.Com Finance (2021–2023)', note: 'Academic specialization covering financial management, investment analysis, and markets.' },
+            { source: 'Education · B.Com Finance (2018–2021)', note: 'Core grounding in accounting and finance concepts.' }
           ]
         },
         {
           id: 'communication', name: 'Stakeholder Communication', category: 'interpersonal', categoryLabel: 'Soft Skills',
           evidence: [
             { source: 'Skill Set', note: 'Clear, professional written and verbal communication.' },
-            { source: 'APCO Group & MVRCCRI', note: 'Reporting audit findings and coordinating across hospital departments.' }
+            { source: 'Experience · APCO Group & MVRCCRI', note: 'Reporting audit findings and coordinating across hospital departments.' }
           ]
         },
         {
@@ -1331,7 +1314,7 @@
         }
       ];
 
-      // ---------- Dynamic Durations ----------
+      // ---------- Duration Math ----------
       function monthsInclusive(start, end) {
         return (end.y - start.y) * 12 + (end.m - start.m) + 1;
       }
@@ -1355,6 +1338,7 @@
 
       document.getElementById('metric-experience').textContent = formatMonths(totalMonths);
       document.getElementById('metric-exp-sub').textContent = 'as of ' + monthNames[currentYM.m - 1] + ' ' + currentYM.y;
+      document.getElementById('exp-header-sub').textContent = '2 Audit Roles · ' + formatMonths(totalMonths) + ' Cumulative Experience';
       document.getElementById('footer-year').textContent = String(currentYM.y);
       document.getElementById('footer-updated').textContent = 'Experience computed through ' + monthNames[currentYM.m - 1] + ' ' + currentYM.y;
 
@@ -1414,76 +1398,53 @@
         });
       });
 
-      // ---------- Timeline ----------
-      let activeTimelineId = 'tl-apco';
-      const tlNodes = document.getElementById('timeline-nodes');
-      const tlDetail = document.getElementById('timeline-detail');
+      document.querySelectorAll('[data-jump-tab]').forEach((btn) => {
+        btn.addEventListener('click', () => switchTab(btn.getAttribute('data-jump-tab')));
+      });
 
-      function renderTimeline() {
-        tlNodes.innerHTML = '';
-        TIMELINE_ITEMS.forEach((item) => {
-          const selected = item.id === activeTimelineId;
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'tl-node' + (selected ? ' selected' : '');
-          btn.setAttribute('aria-pressed', String(selected));
-          btn.innerHTML =
-            '<span class="tl-dot ' + (item.kind === 'experience' ? 'exp' : 'edu') + '"></span>' +
-            '<span><span class="tl-year tabular-nums">' + item.year + '</span>' +
-            '<span class="tl-label">' + item.label + '</span></span>';
-          btn.addEventListener('click', () => {
-            activeTimelineId = item.id;
-            renderTimeline();
-          });
-          tlNodes.appendChild(btn);
-        });
-
-        const cur = TIMELINE_ITEMS.find((t) => t.id === activeTimelineId) || TIMELINE_ITEMS[0];
-        const linkLabel = cur.kind === 'experience' ? 'Open full role details →' : 'View education & credentials →';
-        tlDetail.innerHTML =
-          '<div class="row-between-top">' +
-            '<div><div style="font-size:14.5px;font-weight:650;">' + cur.title + '</div>' +
-            '<div style="font-size:12.5px;color:var(--muted);margin-top:2px;">' + cur.sub + '</div></div>' +
-            '<button id="tl-jump" type="button" class="no-print" style="background:none;border:0;color:var(--link);font-size:12.5px;font-weight:600;cursor:pointer;padding:0;">' + linkLabel + '</button>' +
+      // ---------- Overview Separate Tracks ----------
+      const overviewExp = document.getElementById('overview-exp-track');
+      expDurations.forEach((role) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'track-item stack-4';
+        btn.innerHTML =
+          '<span class="track-dot exp" aria-hidden="true"></span>' +
+          '<div class="row-between">' +
+            '<strong style="font-size:14px;">' + role.title + '</strong>' +
+            (role.end === null
+              ? '<span class="badge current">Current</span>'
+              : '<span class="badge exp tabular-nums">' + formatMonths(role.months) + '</span>') +
           '</div>' +
-          '<p style="font-size:13.5px;line-height:1.6;color:var(--fg);opacity:0.92;">' + cur.detail + '</p>';
-        document.getElementById('tl-jump').addEventListener('click', () => {
-          switchTab(cur.targetTab);
-          if (cur.targetExp) {
-            expandedExpIds.add(cur.targetExp);
-            renderExperience();
-          }
+          '<div style="font-size:13px;color:var(--fg);opacity:0.88;">' + role.org + '</div>' +
+          '<div class="tabular-nums" style="font-size:12px;color:var(--muted);">' + role.shortPeriod + ' &middot; ' + role.sectorLabel + '</div>';
+        btn.addEventListener('click', () => {
+          currentExpFilter = 'all';
+          expandedExpIds.add(role.id);
+          switchTab('experience');
+          renderExperience();
         });
-      }
+        overviewExp.appendChild(btn);
+      });
 
-      // ---------- Duration Breakdown ----------
-      function renderDurationChart() {
-        const el = document.getElementById('duration-chart');
-        el.innerHTML = '';
-        expDurations.forEach((role, idx) => {
-          const pct = Math.round((role.months / totalMonths) * 100);
-          const color = idx === 0 ? 'var(--primary)' : 'var(--accent-2)';
-          const row = document.createElement('div');
-          row.className = 'stack-4';
-          row.innerHTML =
-            '<div class="row-between" style="font-size:12.5px;">' +
-              '<span style="font-weight:600;">' + role.title + ' &middot; ' + role.org.split(' ')[0] + '</span>' +
-              '<span class="tabular-nums" style="color:var(--muted);">' + formatMonths(role.months) + ' (' + pct + '%)</span>' +
-            '</div>' +
-            '<div class="progress-track"><div class="progress-fill" style="width:' + pct + '%;background:' + color + ';"></div></div>' +
-            '<div class="tabular-nums" style="font-size:12px;color:var(--muted);">' + role.period + '</div>';
-          el.appendChild(row);
-        });
-        const foot = document.createElement('div');
-        foot.className = 'row-between';
-        foot.style.cssText = 'padding-top:12px;border-top:1px solid var(--border);font-size:12.5px;';
-        foot.innerHTML =
-          '<span style="color:var(--muted);">Cumulative (excl. 3-mo gap: Mar–May 2025)</span>' +
-          '<strong class="tabular-nums">' + formatMonths(totalMonths) + '</strong>';
-        el.appendChild(foot);
-      }
+      const overviewEdu = document.getElementById('overview-edu-track');
+      EDUCATION.forEach((ed) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'track-item edu stack-4';
+        btn.innerHTML =
+          '<span class="track-dot edu" aria-hidden="true"></span>' +
+          '<div class="row-between">' +
+            '<strong style="font-size:14px;">' + ed.degree + '</strong>' +
+            '<span class="badge edu tabular-nums">' + ed.period + '</span>' +
+          '</div>' +
+          '<div style="font-size:13px;color:var(--fg);opacity:0.88;">' + ed.institution + '</div>' +
+          '<div style="font-size:12px;color:var(--muted);">' + ed.board + ' &middot; ' + ed.level + '</div>';
+        btn.addEventListener('click', () => switchTab('education'));
+        overviewEdu.appendChild(btn);
+      });
 
-      // ---------- Experience ----------
+      // ---------- Experience Tab ----------
       let currentExpFilter = 'all';
       const expandedExpIds = new Set(['apco', 'pmca']);
       const expBtns = Array.from(document.querySelectorAll('.exp-filter-btn'));
@@ -1505,7 +1466,7 @@
                     '<h3 class="section-title">' + role.title + '</h3>' +
                     (role.end === null
                       ? '<span class="badge current"><span class="status-dot"></span>Current</span>'
-                      : '<span class="badge">' + role.sectorLabel + '</span>') +
+                      : '<span class="badge exp">' + role.sectorLabel + '</span>') +
                   '</div>' +
                   '<div style="font-size:14px;font-weight:500;">' + role.org + '</div>' +
                   '<div class="tabular-nums" style="font-size:12.5px;color:var(--muted);">' + role.location + ' &middot; ' + role.period + ' &middot; ' + formatMonths(role.months) + '</div>' +
@@ -1534,32 +1495,56 @@
         renderExperience();
       }));
 
-      document.querySelectorAll('[data-jump-exp]').forEach((b) => b.addEventListener('click', () => {
-        currentExpFilter = 'all';
-        expandedExpIds.add(b.getAttribute('data-jump-exp'));
-        switchTab('experience');
-        renderExperience();
-      }));
+      function renderDurationChart() {
+        const el = document.getElementById('duration-chart');
+        el.innerHTML = '';
+        expDurations.forEach((role, idx) => {
+          const pct = Math.round((role.months / totalMonths) * 100);
+          const color = idx === 0 ? 'var(--primary)' : 'var(--muted)';
+          const row = document.createElement('div');
+          row.className = 'stack-4';
+          row.innerHTML =
+            '<div class="row-between" style="font-size:12.5px;">' +
+              '<span style="font-weight:600;">' + role.title + ' &middot; ' + role.org.split(' ')[0] + '</span>' +
+              '<span class="tabular-nums" style="color:var(--muted);">' + formatMonths(role.months) + ' (' + pct + '%)</span>' +
+            '</div>' +
+            '<div class="progress-track"><div class="progress-fill" style="width:' + pct + '%;background:' + color + ';"></div></div>' +
+            '<div class="tabular-nums" style="font-size:12px;color:var(--muted);">' + role.period + '</div>';
+          el.appendChild(row);
+        });
+        const foot = document.createElement('div');
+        foot.className = 'row-between';
+        foot.style.cssText = 'padding-top:12px;border-top:1px solid var(--border);font-size:12.5px;';
+        foot.innerHTML =
+          '<span style="color:var(--muted);">Cumulative work experience (excl. Mar–May 2025 transition)</span>' +
+          '<strong class="tabular-nums">' + formatMonths(totalMonths) + '</strong>';
+        el.appendChild(foot);
+      }
 
-      // ---------- Education & Certifications ----------
+      // ---------- Education Tab ----------
       const eduList = document.getElementById('education-list');
       EDUCATION.forEach((ed) => {
-        const row = document.createElement('div');
-        row.className = 'edu-row';
-        row.innerHTML =
-          '<div class="edu-period"><span class="chip static tabular-nums" style="font-weight:600;">' + ed.period + '</span></div>' +
-          '<div class="stack-4" style="flex:1;min-width:0;">' +
-            '<div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;">' +
-              '<h3 style="font-size:15.5px;font-weight:650;">' + ed.degree + '</h3>' +
-              '<span style="font-size:12px;color:var(--muted);">' + ed.level + '</span>' +
+        const card = document.createElement('article');
+        card.className = 'card';
+        card.innerHTML =
+          '<div class="edu-card-row">' +
+            '<div class="edu-period-col">' +
+              '<span class="badge edu tabular-nums" style="font-weight:600;font-size:12.5px;padding:5px 11px;">' + ed.period + '</span>' +
             '</div>' +
-            '<div style="font-size:13.5px;font-weight:500;">' + ed.institution + '</div>' +
-            '<div style="font-size:12.5px;color:var(--muted);">' + ed.board + '</div>' +
-            '<p style="font-size:13.5px;color:var(--muted);line-height:1.6;padding-top:2px;">' + ed.notes + '</p>' +
+            '<div class="stack-8" style="flex:1;min-width:0;">' +
+              '<div class="row-between">' +
+                '<h3 class="section-title">' + ed.degree + '</h3>' +
+                '<span class="badge">' + ed.level + '</span>' +
+              '</div>' +
+              '<div style="font-size:14px;font-weight:500;">' + ed.institution + '</div>' +
+              '<div style="font-size:12.5px;color:var(--muted);">' + ed.board + '</div>' +
+              '<p style="font-size:13.5px;color:var(--muted);line-height:1.6;">' + ed.notes + '</p>' +
+            '</div>' +
           '</div>';
-        eduList.appendChild(row);
+        eduList.appendChild(card);
       });
 
+      // ---------- Credentials Tab ----------
       let currentCertFilter = 'all';
       const certBtns = Array.from(document.querySelectorAll('.cert-filter-btn'));
       function renderCertifications() {
@@ -1583,7 +1568,7 @@
         renderCertifications();
       }));
 
-      // ---------- Skills Explorer ----------
+      // ---------- Skills Tab ----------
       let currentSkillFilter = 'all';
       let selectedSkillId = 'internal-audit';
       const skillBtns = Array.from(document.querySelectorAll('.skill-filter-btn'));
@@ -1684,7 +1669,7 @@
           'SUMMARY',
           PROFILE.summary,
           '',
-          'EXPERIENCE',
+          'PROFESSIONAL EXPERIENCE',
           ...EXPERIENCE.flatMap((r) => [
             r.title + ' — ' + r.org + ' (' + r.period + ')',
             ...r.highlights.map((h) => '• ' + h),
@@ -1693,7 +1678,7 @@
           'EDUCATION',
           ...EDUCATION.map((e) => '• ' + e.degree + ' — ' + e.institution + ' (' + e.board + ', ' + e.period + ')'),
           '',
-          'CERTIFICATIONS',
+          'CERTIFICATIONS & LEADERSHIP',
           ...CERTIFICATIONS.map((c) => '• ' + c.title),
           '',
           'TECHNICAL SKILLS: MS Word, MS Excel, Tally',
@@ -1703,9 +1688,8 @@
       });
 
       // ---------- Initial Render ----------
-      renderTimeline();
-      renderDurationChart();
       renderExperience();
+      renderDurationChart();
       renderCertifications();
       renderSkills();
     })();
