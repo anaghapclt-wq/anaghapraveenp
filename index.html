@@ -880,8 +880,9 @@
             <button type="button" data-jump-skill="internal-audit" class="chip">Internal Auditing</button>
             <button type="button" data-jump-skill="compliance" class="chip">Policy &amp; Regulatory Compliance</button>
             <button type="button" data-jump-skill="inventory" class="chip">Inventory &amp; Stock Reconciliation</button>
-            <button type="button" data-jump-skill="tally" class="chip">Tally Accounting</button>
+            <button type="button" data-jump-skill="tally" class="chip">Tally Prime</button>
             <button type="button" data-jump-skill="sap" class="chip">SAP</button>
+            <button type="button" data-jump-skill="knime" class="chip">KNIME</button>
             <button type="button" data-jump-skill="controls" class="chip">Internal Control Systems</button>
           </div>
         </div>
@@ -1043,8 +1044,9 @@
           <div class="card stack-12">
             <h3 class="section-title">Technical Tools</h3>
             <ul class="kv-list">
-              <li class="kv-item"><strong>Tally</strong><span style="font-size:12.5px; color:var(--muted);">Certified &middot; Accounting Software</span></li>
+              <li class="kv-item"><strong>Tally Prime</strong><span style="font-size:12.5px; color:var(--muted);">Certified &middot; Accounting Software</span></li>
               <li class="kv-item"><strong>SAP</strong><span style="font-size:12.5px; color:var(--muted);">ERP Software</span></li>
+              <li class="kv-item"><strong>KNIME</strong><span style="font-size:12.5px; color:var(--muted);">Data Analytics Platform</span></li>
               <li class="kv-item"><strong>MS Excel</strong><span style="font-size:12.5px; color:var(--muted);">MS Office Suite</span></li>
               <li class="kv-item"><strong>MS Word</strong><span style="font-size:12.5px; color:var(--muted);">MS Office Suite</span></li>
             </ul>
@@ -1248,16 +1250,22 @@
           ]
         },
         {
-          id: 'tally', name: 'Tally', category: 'technical', categoryLabel: 'Tools',
+          id: 'tally', name: 'Tally Prime', category: 'technical', categoryLabel: 'Tools',
           evidence: [
             { source: 'Credentials · Certification', note: 'Certificate in Computerised Accounting (Tally).' },
-            { source: 'Technical Skills', note: 'Hands-on familiarity with Tally accounting software.' }
+            { source: 'Technical Skills', note: 'Hands-on experience using Tally Prime for accounting.' }
           ]
         },
         {
           id: 'sap', name: 'SAP', category: 'technical', categoryLabel: 'Tools',
           evidence: [
             { source: 'Technical Skills', note: 'ERP software skill listed in profile.' }
+          ]
+        },
+        {
+          id: 'knime', name: 'KNIME', category: 'technical', categoryLabel: 'Tools',
+          evidence: [
+            { source: 'Technical Skills', note: 'Data analytics platform listed under technical tools.' }
           ]
         },
         {
@@ -1689,7 +1697,7 @@
           'CERTIFICATIONS & LEADERSHIP',
           ...CERTIFICATIONS.map((c) => '• ' + c.title),
           '',
-          'TECHNICAL SKILLS: MS Word, MS Excel, Tally, SAP',
+          'TECHNICAL SKILLS: MS Word, MS Excel, Tally Prime, SAP, KNIME',
           'LANGUAGES: English, Malayalam'
         ].join('\n');
         copyText(plain, 'Plain-text resume copied');
